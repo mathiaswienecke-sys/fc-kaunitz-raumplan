@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raumplan – FC Kaunitz e.V. 1946</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --surface-subtle: #f0f0f3;
+      --text: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --border: rgba(0, 0, 0, 0.08);
+      --black: #111111;
+      --yellow: #ffd000;
+      --yellow-hover: #f2c400;
+      --green-bg: #e7f8ed;
+      --green-text: #166534;
+      --amber-bg: #fef3c7;
+      --amber-text: #92400e;
+      --red-bg: #fee2e2;
+      --red-text: #991b1b;
+      --gray-bg: #e5e7eb;
+      --gray-text: #4b5563;
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.04);
+      --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 4rem;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .club-accent-bar {
+      height: 4px;
+      background: linear-gradient(90deg, var(--black) 0%, var(--black) 35%, var(--yellow) 35%, var(--yellow) 100%);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.9rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--black);
+      color: var(--yellow);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--black);
+    }
+
+    .brand p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .auth-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .auth-bar input {
+      background: var(--surface-subtle);
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.75rem;
+      font-size: 0.85rem;
+      width: 120px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .auth-bar input:focus {
+      background: var(--surface);
+      border-color: var(--black);
+    }
+
+    .role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      background: var(--black);
+      color: var(--yellow);
+    }
+
+    .btn {
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 1rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.15s, background 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--yellow);
+      color: var(--black);
+    }
+
+    .btn-primary:hover {
+      background: var(--yellow-hover);
+    }
+
+    .btn-dark {
+      background: var(--black);
+      color: #ffffff;
+    }
+
+    .btn-dark:hover {
+      opacity: 0.88;
+    }
+
+    .btn-secondary {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #e5e5ea;
+    }
+
+    .btn-approve {
+      background: var(--green-bg);
+      color: var(--green-text);
+    }
+
+    .btn-reject {
+      background: var(--red-bg);
+      color: var(--red-text);
+    }
+
+    .btn-whatsapp {
+      background: #25d366;
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      padding: 0.4rem 0.75rem;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.5rem 0 1.25rem;
+    }
+
+    .segmented-control {
+      display: inline-flex;
+      background: #e5e5ea;
+      padding: 4px;
+      border-radius: 12px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 0.48rem 0.95rem;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--black);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-row select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.8rem;
+      font-size: 0.86rem;
+      color: var(--text);
+      outline: none;
+      box-shadow: var(--shadow-card);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1.1rem;
+      box-shadow: var(--shadow-card);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .info-card strong {
+      display: block;
+      color: var(--black);
+      font-size: 0.9rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .date-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .date-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      margin-bottom: 0.6rem;
+      padding-left: 0.25rem;
+    }
+
+    .booking-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 0.75rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .booking-card.room-vereinsheim::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: var(--yellow);
+    }
+
+    .booking-card.room-besprechungsraum::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: var(--black);
+    }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .card-meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .badge-room-vh { background: #fff9db; color: #111111; border: 1px solid #f5d000; }
+    .badge-room-br { background: #111111; color: #ffffff; }
+    .badge-angefragt { background: var(--amber-bg); color: var(--amber-text); }
+    .badge-genehmigt, .badge-gebucht { background: var(--green-bg); color: var(--green-text); }
+    .badge-nicht_genehmigt { background: var(--red-bg); color: var(--red-text); }
+    .badge-storniert { background: var(--gray-bg); color: var(--gray-text); }
+
+    .card-time {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--black);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.25rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .catering-box {
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.8rem;
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+
+    .wirt-note {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.8rem;
+      font-size: 0.84rem;
+      color: #78350f;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-top: 0.35rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-modal);
+      width: 100%;
+      max-width: 480px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+    }
+
+    .modal h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      color: var(--black);
+    }
+
+    .modal-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 0.9rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 0.3rem;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid #d2d2d7;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--black);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    .hint-box {
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      margin-top: 1.25rem;
+    }
+
+    .notify-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .notify-preview {
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="club-accent-bar"></div>
+  <div class="container header-inner">
+    <div class="brand">
+      <div class="brand-badge">FCK</div>
+      <div>
+        <h1>FC Kaunitz e.V. 1946 – Raumplan</h1>
+        <p>Vereinsheim &amp; Besprechungsraum</p>
+      </div>
+    </div>
+    <div class="auth-bar" id="authBar">
+      <input type="password" id="pinInput" placeholder="PIN eingeben" />
+      <button class="btn btn-dark btn-sm" id="pinBtn">Anmelden</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="top-actions">
+    <div class="segmented-control" role="tablist">
+      <button class="seg-btn active" data-room="all">Alle Räume</button>
+      <button class="seg-btn" data-room="vereinsheim">Vereinsheim</button>
+      <button class="seg-btn" data-room="besprechungsraum">Besprechungsraum</button>
+    </div>
+    <button class="btn btn-primary" id="newBookingBtn" style="display:none;">+ Neue Buchung / Anfrage</button>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <strong>Vereinsheim (Freigabe durch Wirt)</strong>
+      Buchungen starten als Anfrage und werden nach Rücksprache vom Wirt genehmigt oder abgelehnt. Bei jeder Änderung wird der Wirt informiert.
+    </div>
+    <div class="info-card">
+      <strong>Besprechungsraum (Direktbuchung)</strong>
+      Jederzeit direkt buchbar ohne Freigabe. Der Wirt wird nur dann informiert, wenn eine Bewirtung gewünscht wird.
+    </div>
+  </div>
+
+  <div class="filter-row">
+    <select id="filterTime">
+      <option value="upcoming">Ab heute / Kommende Termine</option>
+      <option value="all">Alle Termine anzeigen</option>
+    </select>
+    <select id="filterStatus">
+      <option value="active">Alle aktiven Einträge</option>
+      <option value="angefragt">Nur offene Anfragen (Wirt)</option>
+      <option value="genehmigt">Nur genehmigt / gebucht</option>
+      <option value="nicht_genehmigt">Nur nicht genehmigt</option>
+      <option value="storniert">Stornierte anzeigen</option>
+    </select>
+  </div>
+
+  <div id="bookingsContainer">
+    <div class="empty-state">Lade Belegungsplan...</div>
+  </div>
+</main>
+
+<!-- Modal: Buchung erstellen / bearbeiten -->
+<div class="modal-backdrop" id="bookingModal">
+  <div class="modal">
+    <h2 id="bookingModalTitle">Neue Buchung</h2>
+    <p class="modal-sub" id="bookingModalSub">Raum, Zeitraum und optionale Bewirtung angeben.</p>
+
+    <form id="bookingForm">
+      <div class="form-group">
+        <label for="fRoom">Raum</label>
+        <select id="fRoom" required>
+          <option value="vereinsheim">Vereinsheim (Freigabe durch Wirt erforderlich)</option>
+          <option value="besprechungsraum">Besprechungsraum (Direktbuchung)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="fDate">Datum</label>
+        <input type="date" id="fDate" required />
+      </div>
+
+      <div class="form-row form-group">
+        <div>
+          <label for="fStart">Beginn</label>
+          <input type="time" id="fStart" required />
+        </div>
+        <div>
+          <label for="fEnd">Ende</label>
+          <input type="time" id="fEnd" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="fTitle">Anlass / Mannschaft</label>
+        <input type="text" id="fTitle" placeholder="z. B. Trainersitzung oder G1-Elternabend" required />
+      </div>
+
+      <div class="form-group">
+        <label for="fContact">Ansprechpartner (Name &amp; ggf. Telefon)</label>
+        <input type="text" id="fContact" placeholder="z. B. Matze (0170 ...)" required />
+      </div>
+
+      <div class="form-group">
+        <label for="fCatering">Bewirtung</label>
+        <select id="fCatering">
+          <option value="Keine Bewirtung">Keine Bewirtung</option>
+          <option value="Nur Getränke">Nur Getränke</option>
+          <option value="Essen & Getränke">Essen &amp; Getränke</option>
+        </select>
+      </div>
+
+      <div class="form-group" id="cateringDetailsGroup" style="display:none;">
+        <label for="fCateringNote">Details zur Bewirtung (Personenzahl, Wünsche)</label>
+        <textarea id="fCateringNote" placeholder="z. B. ca. 20 Personen, Kaltgetränke &amp; Bratwurst"></textarea>
+      </div>
+
+      <div class="hint-box" id="roomRuleHint"></div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="closeBookingModal">Abbrechen</button>
+        <button type="submit" class="btn btn-primary">Speichern</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal: Wirt-Entscheidung -->
+<div class="modal-backdrop" id="wirtModal">
+  <div class="modal">
+    <h2 id="wirtModalTitle">Rückmeldung Wirt</h2>
+    <p class="modal-sub" id="wirtModalSub"></p>
+
+    <div class="form-group">
+      <label for="wirtNoteInput">Hinweis / Bemerkung (optional)</label>
+      <textarea id="wirtNoteInput" placeholder="z. B. Alles klar, Theke ist ab 18:30 Uhr besetzt."></textarea>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" id="closeWirtModal">Abbrechen</button>
+      <button type="button" class="btn btn-dark" id="confirmWirtDecision">Bestätigen</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Wirt direkt benachrichtigen -->
+<div class="modal-backdrop" id="notifyModal">
+  <div class="modal">
+    <h2>Wirt direkt informieren</h2>
+    <p class="modal-sub">Die Änderung wurde gespeichert. Sende die Info jetzt mit einem Klick an den Wirt:</p>
+    <div class="notify-preview" id="notifyPreview"></div>
+    <div class="notify-actions">
+      <a id="btnSendWhatsApp" class="btn btn-whatsapp" target="_blank" rel="noopener">Per WhatsApp an Wirt senden</a>
+      <a id="btnSendEmail" class="btn btn-dark">Per E-Mail an Wirt senden</a>
+      <button type="button" class="btn btn-secondary" id="closeNotifyModal">Schließen</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getFirestore, collection, doc, addDoc, updateDoc, onSnapshot
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  // Bestehendes Firebase-Projekt: fc-kaunitz-hallenzeiten
+  const firebaseConfig = {
+    apiKey: "AIzaSyAp_go7BB4zjoY3oh23xilopkJDfrIBm2E",
+    authDomain: "fc-kaunitz-hallenzeiten.firebaseapp.com",
+    projectId: "fc-kaunitz-hallenzeiten",
+    storageBucket: "fc-kaunitz-hallenzeiten.firebasestorage.app",
+    messagingSenderId: "34212411138",
+    appId: "1:34212411138:web:dd8f075a2684e98864b41b"
+  };
+
+  // =========================================================================
+  // KONTAKTDATEN DES WIRTS (SPÄTER HIER NACHTRAGEN)
+  // WhatsApp-Nummer ohne "+" und ohne Leerzeichen: statt 0170... -> 49170...
+  // =========================================================================
+  const WIRT_WHATSAPP = "491700000000";
+  const WIRT_EMAIL = "wirt@fc-kaunitz-beispiel.de";
+  // =========================================================================
+
+  // PINs (identisch zu den Firestore-Regeln)
+  const USER_PIN = "1946";
+  const WIRT_PIN = "WIRT1946";
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const COLLECTION_NAME = "raumplan_v1";
+
+  let bookings = [];
+  let selectedRoomFilter = "all";
+  let currentPin = localStorage.getItem("fck_raum_pin") || "";
+  let editingId = null;
+  let wirtDecisionContext = null;
+
+  const isWirt = () => currentPin === WIRT_PIN;
+  const isLoggedIn = () => currentPin === USER_PIN || currentPin === WIRT_PIN;
+
+  const authBar = document.getElementById("authBar");
+  const newBookingBtn = document.getElementById("newBookingBtn");
+  const bookingsContainer = document.getElementById("bookingsContainer");
+  const filterTime = document.getElementById("filterTime");
+  const filterStatus = document.getElementById("filterStatus");
+
+  const bookingModal = document.getElementById("bookingModal");
+  const bookingForm = document.getElementById("bookingForm");
+  const fRoom = document.getElementById("fRoom");
+  const fDate = document.getElementById("fDate");
+  const fStart = document.getElementById("fStart");
+  const fEnd = document.getElementById("fEnd");
+  const fTitle = document.getElementById("fTitle");
+  const fContact = document.getElementById("fContact");
+  const fCatering = document.getElementById("fCatering");
+  const fCateringNote = document.getElementById("fCateringNote");
+  const cateringDetailsGroup = document.getElementById("cateringDetailsGroup");
+  const roomRuleHint = document.getElementById("roomRuleHint");
+
+  const wirtModal = document.getElementById("wirtModal");
+  const wirtNoteInput = document.getElementById("wirtNoteInput");
+  const notifyModal = document.getElementById("notifyModal");
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatDateDE(iso) {
+    const [y, m, d] = iso.split("-");
+    const dateObj = new Date(`${iso}T12:00:00`);
+    const weekday = dateObj.toLocaleDateString("de-DE", { weekday: "long" });
+    return `${weekday}, ${d}.${m}.${y}`;
+  }
+
+  function getRoomLabel(room) {
+    return room === "vereinsheim" ? "Vereinsheim" : "Besprechungsraum";
+  }
+
+  function getStatusLabel(status) {
+    const map = {
+      angefragt: "Angefragt (offen)",
+      genehmigt: "Genehmigt",
+      nicht_genehmigt: "Nicht genehmigt",
+      gebucht: "Gebucht",
+      storniert: "Storniert"
+    };
+    return map[status] || status;
+  }
+
+  function renderAuthUI() {
+    if (isLoggedIn()) {
+      const label = isWirt() ? "Wirt-Modus" : "Buchungs-Modus";
+      authBar.innerHTML = `
+        <span class="role-pill">${label}</span>
+        <button class="btn btn-secondary btn-sm" id="logoutBtn">Abmelden</button>
+      `;
+      newBookingBtn.style.display = "inline-flex";
+      document.getElementById("logoutBtn").addEventListener("click", () => {
+        localStorage.removeItem("fck_raum_pin");
+        currentPin = "";
+        location.reload();
+      });
+    } else {
+      newBookingBtn.style.display = "none";
+      document.getElementById("pinBtn")?.addEventListener("click", handleLogin);
+      document.getElementById("pinInput")?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") handleLogin();
+      });
+    }
+  }
+
+  function handleLogin() {
+    const val = document.getElementById("pinInput").value.trim();
+    if (val === USER_PIN || val === WIRT_PIN) {
+      currentPin = val;
+      localStorage.setItem("fck_raum_pin", val);
+      renderAuthUI();
+      renderBookings();
+    } else {
+      alert("Ungültige PIN.");
+    }
+  }
+
+  renderAuthUI();
+
+  document.querySelectorAll(".seg-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedRoomFilter = btn.dataset.room;
+      renderBookings();
+    });
+  });
+
+  filterTime.addEventListener("change", renderBookings);
+  filterStatus.addEventListener("change", renderBookings);
+
+  onSnapshot(collection(db, COLLECTION_NAME), (snapshot) => {
+    bookings = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+    bookings.sort((a, b) => a.date.localeCompare(b.date) || a.startTime.localeCompare(b.startTime));
+    renderBookings();
+  }, (err) => {
+    bookingsContainer.innerHTML = `<div class="empty-state">Verbindung zu Firebase fehlgeschlagen. Bitte Firestore-Regeln prüfen.</div>`;
+    console.error(err);
+  });
+
+  function renderBookings() {
+    const todayIso = new Date().toISOString().split("T")[0];
+    const timeMode = filterTime.value;
+    const statusMode = filterStatus.value;
+
+    const filtered = bookings.filter(b => {
+      if (selectedRoomFilter !== "all" && b.room !== selectedRoomFilter) return false;
+      if (timeMode === "upcoming" && b.date < todayIso) return false;
+      if (statusMode === "active" && b.status === "storniert") return false;
+      if (statusMode === "angefragt" && b.status !== "angefragt") return false;
+      if (statusMode === "genehmigt" && !["genehmigt", "gebucht"].includes(b.status)) return false;
+      if (statusMode === "nicht_genehmigt" && b.status !== "nicht_genehmigt") return false;
+      if (statusMode === "storniert" && b.status !== "storniert") return false;
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      bookingsContainer.innerHTML = `<div class="empty-state">Noch keine Einträge für diesen Filter vorhanden.</div>`;
+      return;
+    }
+
+    const grouped = {};
+    filtered.forEach(b => {
+      if (!grouped[b.date]) grouped[b.date] = [];
+      grouped[b.date].push(b);
+    });
+
+    let html = "";
+    Object.keys(grouped).forEach(date => {
+      html += `<section class="date-section"><div class="date-title">${formatDateDE(date)}</div>`;
+
+      grouped[date].forEach(b => {
+        const roomBadge = b.room === "vereinsheim"
+          ? `<span class="badge badge-room-vh">Vereinsheim</span>`
+          : `<span class="badge badge-room-br">Besprechungsraum</span>`;
+
+        const statusBadge = `<span class="badge badge-${escapeHtml(b.status)}">${getStatusLabel(b.status)}</span>`;
+
+        const cateringHtml = b.catering && b.catering !== "Keine Bewirtung"
+          ? `<div class="catering-box"><strong>Bewirtung:</strong> ${escapeHtml(b.catering)}${b.cateringNote ? ` – ${escapeHtml(b.cateringNote)}` : ""}</div>`
+          : "";
+
+        const wirtNoteHtml = b.wirtNote
+          ? `<div class="wirt-note"><strong>Rückmeldung Wirt:</strong> ${escapeHtml(b.wirtNote)}</div>`
+          : "";
+
+        let actionsHtml = "";
+        if (isLoggedIn() && b.status !== "storniert") {
+          const btns = [];
+          if (isWirt() && b.room === "vereinsheim") {
+            if (b.status !== "genehmigt") {
+              btns.push(`<button class="btn btn-approve btn-sm" data-action="approve" data-id="${b.id}">Genehmigen</button>`);
+            }
+            if (b.status !== "nicht_genehmigt") {
+              btns.push(`<button class="btn btn-reject btn-sm" data-action="reject" data-id="${b.id}">Nicht genehmigen</button>`);
+            }
+          }
+          btns.push(`<button class="btn btn-secondary btn-sm" data-action="edit" data-id="${b.id}">Bearbeiten</button>`);
+          btns.push(`<button class="btn btn-secondary btn-sm" data-action="cancel" data-id="${b.id}">Stornieren</button>`);
+          if (b.room === "vereinsheim" || (b.catering && b.catering !== "Keine Bewirtung")) {
+            btns.push(`<button class="btn btn-secondary btn-sm" data-action="notify" data-id="${b.id}">Wirt informieren</button>`);
+          }
+          actionsHtml = `<div class="card-actions">${btns.join("")}</div>`;
+        }
+
+        html += `
+          <article class="booking-card room-${escapeHtml(b.room)}">
+            <div class="card-top">
+              <div class="card-meta-badges">${roomBadge}${statusBadge}</div>
+              <div class="card-time">${escapeHtml(b.startTime)} – ${escapeHtml(b.endTime)} Uhr</div>
+            </div>
+            <div class="card-title">${escapeHtml(b.title)}</div>
+            <div class="card-details">
+              <span><strong>Ansprechpartner:</strong> ${escapeHtml(b.contact)}</span>
+              <span><strong>Bewirtung:</strong> ${escapeHtml(b.catering || "Keine Bewirtung")}</span>
+            </div>
+            ${cateringHtml}
+            ${wirtNoteHtml}
+            ${actionsHtml}
+          </article>
+        `;
+      });
+
+      html += `</section>`;
+    });
+
+    bookingsContainer.innerHTML = html;
+
+    bookingsContainer.querySelectorAll("button[data-action]").forEach(btn => {
+      btn.addEventListener("click", () => handleCardAction(btn.dataset.action, btn.dataset.id));
+    });
+  }
+
+  function updateFormHints() {
+    const isVH = fRoom.value === "vereinsheim";
+    const needsCatering = fCatering.value !== "Keine Bewirtung";
+    cateringDetailsGroup.style.display = needsCatering ? "block" : "none";
+
+    if (isVH) {
+      roomRuleHint.textContent = "Vereinsheim: Status startet auf „Angefragt (offen)“. Nach dem Speichern öffnet sich die direkte Benachrichtigung an den Wirt.";
+    } else if (needsCatering) {
+      roomRuleHint.textContent = "Besprechungsraum mit Bewirtung: Termin wird direkt gebucht. Wegen der Bewirtungsanfrage öffnet sich danach die Info an den Wirt.";
+    } else {
+      roomRuleHint.textContent = "Besprechungsraum ohne Bewirtung: Termin wird sofort gebucht. Es erfolgt keine Benachrichtigung an den Wirt.";
+    }
+  }
+
+  fRoom.addEventListener("change", updateFormHints);
+  fCatering.addEventListener("change", updateFormHints);
+
+  newBookingBtn.addEventListener("click", () => {
+    editingId = null;
+    document.getElementById("bookingModalTitle").textContent = "Neue Buchung / Anfrage";
+    bookingForm.reset();
+    fDate.value = new Date().toISOString().split("T")[0];
+    fStart.value = "18:00";
+    fEnd.value = "20:00";
+    fContact.value = localStorage.getItem("fck_last_contact") || "";
+    if (selectedRoomFilter !== "all") fRoom.value = selectedRoomFilter;
+    updateFormHints();
+    bookingModal.classList.add("open");
+  });
+
+  document.getElementById("closeBookingModal").addEventListener("click", () => {
+    bookingModal.classList.remove("open");
+  });
+
+  function hasOverlap(room, date, startTime, endTime, ignoreId) {
+    return bookings.find(b =>
+      b.id !== ignoreId &&
+      b.room === room &&
+      b.date === date &&
+      b.status !== "storniert" &&
+      b.status !== "nicht_genehmigt" &&
+      startTime < b.endTime &&
+      endTime > b.startTime
+    );
+  }
+
+  bookingForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const room = fRoom.value;
+    const date = fDate.value;
+    const startTime = fStart.value;
+    const endTime = fEnd.value;
+    const title = fTitle.value.trim();
+    const contact = fContact.value.trim();
+    const catering = fCatering.value;
+    const cateringNote = catering === "Keine Bewirtung" ? "" : fCateringNote.value.trim();
+
+    if (endTime <= startTime) {
+      alert("Die Endzeit muss nach der Startzeit liegen.");
+      return;
+    }
+
+    const conflict = hasOverlap(room, date, startTime, endTime, editingId);
+    if (conflict) {
+      alert(`Zeitüberschneidung im ${getRoomLabel(room)}: ${conflict.startTime}–${conflict.endTime} Uhr (${conflict.title}).`);
+      return;
+    }
+
+    localStorage.setItem("fck_last_contact", contact);
+
+    const existing = editingId ? bookings.find(b => b.id === editingId) : null;
+    const oldCatering = existing ? existing.catering : "Keine Bewirtung";
+
+    let status;
+    if (room === "besprechungsraum") {
+      status = "gebucht";
+    } else if (existing && isWirt()) {
+      status = existing.status;
+    } else {
+      status = "angefragt";
+    }
+
+    const payload = {
+      room,
+      date,
+      startTime,
+      endTime,
+      title,
+      contact,
+      catering,
+      cateringNote,
+      status,
+      wirtNote: existing && existing.room === room && status === existing.status ? (existing.wirtNote || "") : "",
+      updatedAt: new Date().toISOString(),
+      authPin: currentPin
+    };
+
+    try {
+      if (editingId) {
+        await updateDoc(doc(db, COLLECTION_NAME, editingId), payload);
+      } else {
+        await addDoc(collection(db, COLLECTION_NAME), payload);
+      }
+      bookingModal.classList.remove("open");
+
+      const shouldNotifyWirt =
+        room === "vereinsheim" ||
+        catering !== "Keine Bewirtung" ||
+        oldCatering !== "Keine Bewirtung";
+
+      if (shouldNotifyWirt) {
+        openNotifyModal(payload, editingId ? "Änderung" : "Neue Anfrage/Buchung");
+      }
+    } catch (err) {
+      alert("Speichern fehlgeschlagen. Bitte PIN und Firestore-Regeln prüfen.");
+      console.error(err);
+    }
+  });
+
+  async function handleCardAction(action, id) {
+    const b = bookings.find(item => item.id === id);
+    if (!b) return;
+
+    if (action === "edit") {
+      editingId = id;
+      document.getElementById("bookingModalTitle").textContent = "Eintrag bearbeiten";
+      fRoom.value = b.room;
+      fDate.value = b.date;
+      fStart.value = b.startTime;
+      fEnd.value = b.endTime;
+      fTitle.value = b.title;
+      fContact.value = b.contact;
+      fCatering.value = b.catering || "Keine Bewirtung";
+      fCateringNote.value = b.cateringNote || "";
+      updateFormHints();
+      bookingModal.classList.add("open");
+    } else if (action === "cancel") {
+      if (!confirm(`Termin „${b.title}“ am ${formatDateDE(b.date)} wirklich stornieren?`)) return;
+      await updateDoc(doc(db, COLLECTION_NAME, id), {
+        status: "storniert",
+        updatedAt: new Date().toISOString(),
+        authPin: currentPin
+      });
+      if (b.room === "vereinsheim" || (b.catering && b.catering !== "Keine Bewirtung")) {
+        openNotifyModal({ ...b, status: "storniert" }, "Stornierung");
+      }
+    } else if (action === "approve" || action === "reject") {
+      wirtDecisionContext = { booking: b, targetStatus: action === "approve" ? "genehmigt" : "nicht_genehmigt" };
+      document.getElementById("wirtModalTitle").textContent =
+        action === "approve" ? "Vereinsheim genehmigen" : "Anfrage nicht genehmigen";
+      document.getElementById("wirtModalSub").textContent =
+        `${formatDateDE(b.date)} (${b.startTime}–${b.endTime} Uhr) • ${b.title}`;
+      wirtNoteInput.value = b.wirtNote || "";
+      wirtModal.classList.add("open");
+    } else if (action === "notify") {
+      openNotifyModal(b, "Rückfrage / Info");
+    }
+  }
+
+  document.getElementById("closeWirtModal").addEventListener("click", () => {
+    wirtModal.classList.remove("open");
+    wirtDecisionContext = null;
+  });
+
+  document.getElementById("confirmWirtDecision").addEventListener("click", async () => {
+    if (!wirtDecisionContext) return;
+    const { booking, targetStatus } = wirtDecisionContext;
+    await updateDoc(doc(db, COLLECTION_NAME, booking.id), {
+      status: targetStatus,
+      wirtNote: wirtNoteInput.value.trim(),
+      updatedAt: new Date().toISOString(),
+      authPin: currentPin
+    });
+    wirtModal.classList.remove("open");
+    wirtDecisionContext = null;
+  });
+
+  function openNotifyModal(data, changeType) {
+    const lines = [
+      `FC Kaunitz Raumplan – ${changeType}`,
+      `Raum: ${getRoomLabel(data.room)}`,
+      `Datum: ${formatDateDE(data.date)}`,
+      `Uhrzeit: ${data.startTime} – ${data.endTime} Uhr`,
+      `Anlass: ${data.title}`,
+      `Ansprechpartner: ${data.contact}`,
+      `Status: ${getStatusLabel(data.status)}`,
+      `Bewirtung: ${data.catering || "Keine Bewirtung"}`
+    ];
+    if (data.cateringNote) {
+      lines.push(`Details Bewirtung: ${data.cateringNote}`);
+    }
+
+    const message = lines.join("\n");
+    const subject = `FC Kaunitz Raumplan: ${changeType} ${getRoomLabel(data.room)} (${data.date})`;
+
+    document.getElementById("notifyPreview").textContent = message;
+    document.getElementById("btnSendWhatsApp").href =
+      `https://wa.me/${WIRT_WHATSAPP}?text=${encodeURIComponent(message)}`;
+    document.getElementById("btnSendEmail").href =
+      `mailto:${WIRT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+
+    notifyModal.classList.add("open");
+  }
+
+  document.getElementById("closeNotifyModal").addEventListener("click", () => {
+    notifyModal.classList.remove("open");
+  });
+</script>
+</body>
+</html>
